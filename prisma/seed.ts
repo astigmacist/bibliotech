@@ -6,67 +6,67 @@ const prisma = new PrismaClient();
 const seedBooks = [
   {
     title: "AI для учебы и проектов",
-    author: "Future Library Lab",
+    author: "KyzylordaHub Library Lab",
     category: "AI",
-    level: "Beginner",
+    level: "Начальный",
     summary: "Практическое руководство по AI-поиску, промптам, генерации изображений и проверке фактов.",
-    tags: ["ai", "prompt", "research", "нейросети"],
+    tags: ["ai", "промпт", "исследование", "нейросети"],
     pdfUrl: "/sample-books/ai-learning.pdf"
   },
   {
     title: "Лаборатория промптов",
-    author: "AI Zone",
+    author: "AI-зона",
     category: "AI",
-    level: "Practice",
+    level: "Практика",
     summary: "Шаблоны запросов для текста, презентаций, изображений и учебного исследования.",
-    tags: ["ai", "prompt", "генерация"]
+    tags: ["ai", "промпт", "генерация"]
   },
   {
     title: "Сайт с нуля через AI",
-    author: "Vibe Coding Room",
-    category: "Coding",
-    level: "Workshop",
+    author: "Кодинг-зал",
+    category: "Кодинг",
+    level: "Практикум",
     summary: "От идеи до первой страницы: структура, текст, дизайн и проверка кода.",
     tags: ["coding", "web", "ai", "vibe-coding"]
   },
   {
     title: "Мини-приложение за 60 минут",
-    author: "Vibe Coding Room",
-    category: "Coding",
-    level: "Sprint",
+    author: "Кодинг-зал",
+    category: "Кодинг",
+    level: "Спринт",
     summary: "Быстрое проектирование интерфейса, состояния, данных и демо-сценария.",
     tags: ["coding", "app", "prototype"]
   },
   {
     title: "VR-экскурсии и 3D-модели",
-    author: "VR/AR Education Hall",
+    author: "VR/AR-зал",
     category: "VR/AR",
-    level: "Immersive",
+    level: "Иммерсивный",
     summary: "Учебные 3D-сцены, виртуальные туры и интерактивные модели.",
     tags: ["vr", "3d", "education"]
   },
   {
     title: "Космос в VR: интерактивный урок",
-    author: "VR/AR Education Hall",
+    author: "VR/AR-зал",
     category: "VR/AR",
-    level: "3D Lesson",
+    level: "3D-урок",
     summary: "Сценарий урока по солнечной системе, орбитам и визуализации движения планет.",
     tags: ["vr", "space", "3d"]
   },
   {
     title: "Цифровое чтение и исследование",
-    author: "Anti-Gravity Reading Hall",
-    category: "Reading",
-    level: "Research",
+    author: "Лаборатория чтения KyzylordaHub",
+    category: "Чтение",
+    level: "Исследование",
     summary: "Как читать цифровые материалы, делать закладки, заметки и превращать чтение в проект.",
     tags: ["reading", "library", "notes"]
   },
   {
     title: "Стартап-карта школьника",
-    author: "Startup Studio",
-    category: "Startup",
+    author: "Стартап-студия",
+    category: "Стартап",
     level: "MVP",
-    summary: "Проблема, аудитория, решение, прототип и короткий pitch.",
+    summary: "Проблема, аудитория, решение, прототип и короткий питч.",
     tags: ["startup", "mvp", "pitch"]
   }
 ];
@@ -105,27 +105,27 @@ async function main() {
   }
 
   await prisma.event.upsert({
-    where: { title: "Qyzylorda AI Hackathon" },
+    where: { title: "KyzylordaHub AI Hackathon" },
     update: {},
     create: {
-      title: "Qyzylorda AI Hackathon",
+      title: "KyzylordaHub AI Hackathon",
       type: "Хакатон",
       description: "48 часов на создание AI-прототипа для города, школы или библиотеки.",
       startsAt: new Date("2026-07-12T10:00:00.000Z"),
-      location: "Vibe Coding Room",
+      location: "Кодинг-зал KyzylordaHub",
       capacity: 80
     }
   });
 
   await prisma.event.upsert({
-    where: { title: "Startup Demo Day" },
+    where: { title: "Демо-день стартапов" },
     update: {},
     create: {
-      title: "Startup Demo Day",
+      title: "Демо-день стартапов",
       type: "Стартап",
       description: "Питчинг школьных и студенческих MVP перед менторами.",
       startsAt: new Date("2026-08-02T14:00:00.000Z"),
-      location: "Anti-Gravity Hall",
+      location: "Главный зал KyzylordaHub",
       capacity: 120
     }
   });

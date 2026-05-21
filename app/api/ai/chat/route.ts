@@ -13,15 +13,15 @@ export async function POST(request: Request) {
   const parsed = chatSchema.safeParse(await request.json());
 
   if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid message" }, { status: 400 });
+    return NextResponse.json({ error: "Некорректное сообщение" }, { status: 400 });
   }
 
   const message = parsed.data.message.toLowerCase();
   const recommendation = message.includes("код") || message.includes("site")
-    ? "Открой Vibe Coding Room: начни с цели продукта, затем сгенерируй структуру и сохрани проект."
+    ? "Открой Кодинг-зал: начни с цели продукта, затем сгенерируй структуру и сохрани проект."
     : message.includes("vr") || message.includes("3d")
-      ? "Открой VR/AR Hall: выбери 3D-модель, пройди виртуальный тур и добавь выводы в заметки."
-      : message.includes("книга") || message.includes("research")
+      ? "Открой VR/AR-зал: выбери 3D-модель, пройди виртуальный тур и добавь выводы в заметки."
+      : message.includes("книга") || message.includes("исслед")
         ? "Открой цифровую библиотеку: найди книгу, поставь закладку и попроси AI сделать конспект."
         : "Начни с личного маршрута: выбери тему, собери материалы и назначь рабочую сессию.";
 
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       data: {
         userId: session.user.id,
         type: "CHAT",
-        label: "Used AI assistant",
+        label: "Использовал AI-помощника",
         metadata: { message: parsed.data.message }
       }
     });

@@ -20,7 +20,7 @@ export async function GET(request: Request) {
   return NextResponse.json({
     recommendations: books,
     route: {
-      zone: interest.includes("vr") ? "VR/AR Education Hall" : interest.includes("код") ? "Vibe Coding Room" : "AI Zone",
+      zone: interest.includes("vr") ? "VR/AR-зал" : interest.includes("код") ? "Кодинг-зал" : "AI-зона",
       nextStep: "Сохраните одну книгу, откройте рабочую зону и соберите мини-проект."
     }
   });

@@ -1,8 +1,8 @@
-# Антигравитационная библиотека будущего
+# KyzylordaHub Library
 
-Full stack образовательная платформа для молодежи Qyzylorda.
+Современная образовательная платформа KyzylordaHub для молодежи Кызылорды.
 
-Это **не лендинг**. В проекте есть многостраничное приложение, backend API, Prisma schema, PostgreSQL, авторизация, роли, dashboard, AI-помощник, цифровая библиотека, Vibe Coding Room, VR/AR-зал, события и админ-панель.
+Это **не лендинг**. В проекте есть многостраничное приложение, backend API, Prisma schema, PostgreSQL, авторизация, роли, личный кабинет, AI-помощник, цифровая библиотека, Кодинг-зал, VR/AR-зал, события и админ-панель.
 
 ## Стек
 
@@ -22,10 +22,10 @@ Full stack образовательная платформа для молоде
 - Личный кабинет
 - AI-помощник с chat API
 - Цифровая библиотека с мок-книгами по разделам
-- Reader-view: главы, AI-конспект, задания, заметки, закладки
-- Vibe Coding Room с редактором кода и сохранением проектов через API
-- VR/AR Education Hall с Three.js сценой
-- События: хакатоны, Demo Day, регистрация
+- Режим чтения: главы, AI-конспект, задания, заметки, закладки
+- Кодинг-зал с редактором кода и сохранением проектов через API
+- VR/AR-зал с Three.js сценой
+- События: хакатоны, демо-дни, регистрация
 - Админ-панель
 - Prisma schema и seed-данные
 
@@ -120,9 +120,9 @@ npx prisma validate
 ```text
 app/                  страницы и API routes Next.js
 app/api/              backend API
-app/library/          цифровая библиотека и reader-view
+app/library/          цифровая библиотека и режим чтения
 app/ai-assistant/     AI-помощник
-app/coding-room/      Vibe Coding Room
+app/coding-room/      Кодинг-зал
 app/vr-hall/          Three.js VR/AR зона
 app/admin/            админ-панель
 lib/                  auth и prisma client

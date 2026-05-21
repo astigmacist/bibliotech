@@ -36,29 +36,29 @@ export function AIChat() {
 
   return (
     <div className="glass grid gap-4 rounded-lg p-5">
-      <div className="h-[430px] overflow-y-auto rounded-lg border border-white/10 bg-black/20 p-4">
+      <div className="h-[430px] overflow-y-auto rounded-lg border border-slate-200 bg-slate-50/80 p-4">
         <div className="grid gap-3">
           {messages.map((message, index) => (
             <div
               key={`${message.role}-${index}`}
               className={`max-w-[84%] rounded-lg p-4 ${
-                message.role === "assistant" ? "bg-cyanGlow/10 text-cyan-50" : "ml-auto bg-solar/15 text-white"
+                message.role === "assistant" ? "bg-sky-600/10 text-sky-950" : "ml-auto bg-sky-600 text-white"
               }`}
             >
               {message.text}
             </div>
           ))}
-          {loading ? <div className="text-sm text-slate-400">AI думает...</div> : null}
+          {loading ? <div className="text-sm text-slate-500">AI думает...</div> : null}
         </div>
       </div>
       <form onSubmit={sendMessage} className="grid gap-3 md:grid-cols-[1fr_auto]">
         <input
-          className="rounded-lg border border-white/15 bg-black/30 px-4 py-3"
+          className="rounded-lg border border-slate-200 bg-white/80 px-4 py-3"
           value={input}
           onChange={(event) => setInput(event.target.value)}
           placeholder="Спроси про книги, кодинг, VR-урок или проект..."
         />
-        <button className="rounded-lg bg-cyanGlow px-5 py-3 font-black text-void" type="submit">
+        <button className="rounded-lg bg-sky-600 px-5 py-3 font-black text-white" type="submit">
           Отправить
         </button>
       </form>

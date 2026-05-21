@@ -49,23 +49,23 @@ export function RegisterForm() {
   return (
     <form onSubmit={handleSubmit} className="glass mx-auto grid max-w-md gap-4 rounded-lg p-6">
       <div>
-        <p className="text-sm font-black uppercase text-solar">Авторизация</p>
+        <p className="text-sm font-black uppercase text-teal-700">Авторизация</p>
         <h1 className="mt-2 text-3xl font-black">Регистрация</h1>
       </div>
-      <input className="rounded-lg border border-white/15 bg-black/30 px-4 py-3" name="name" placeholder="Имя" required />
-      <input className="rounded-lg border border-white/15 bg-black/30 px-4 py-3" name="email" placeholder="Email" type="email" required />
-      <input className="rounded-lg border border-white/15 bg-black/30 px-4 py-3" name="password" placeholder="Пароль" type="password" minLength={6} required />
-      <select className="rounded-lg border border-white/15 bg-black/30 px-4 py-3" name="role" defaultValue="STUDENT">
+      <input className="rounded-lg border border-slate-200 bg-white/80 px-4 py-3" name="name" placeholder="Имя" required />
+      <input className="rounded-lg border border-slate-200 bg-white/80 px-4 py-3" name="email" placeholder="Эл. почта" type="email" required />
+      <input className="rounded-lg border border-slate-200 bg-white/80 px-4 py-3" name="password" placeholder="Пароль" type="password" minLength={6} required />
+      <select className="rounded-lg border border-slate-200 bg-white/80 px-4 py-3" name="role" defaultValue="STUDENT">
         <option value="STUDENT">Ученик</option>
         <option value="TEACHER">Преподаватель</option>
         <option value="ADMIN">Админ</option>
       </select>
       {error ? <p className="text-sm text-red-300">{error}</p> : null}
-      <button className="rounded-lg bg-cyanGlow px-4 py-3 font-black text-void" disabled={loading} type="submit">
+      <button className="rounded-lg bg-sky-600 px-4 py-3 font-black text-white" disabled={loading} type="submit">
         {loading ? "Создаем..." : "Создать аккаунт"}
       </button>
-      <p className="text-sm text-slate-300">
-        Уже есть аккаунт? <Link href="/auth/login" className="text-cyanGlow">Войти</Link>
+      <p className="text-sm text-slate-600">
+        Уже есть аккаунт? <Link href="/auth/login" className="text-sky-700">Войти</Link>
       </p>
     </form>
   );

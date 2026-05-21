@@ -6,7 +6,7 @@ import * as THREE from "three";
 const tours = [
   ["Лаборатория Солнечной системы", "Изучение орбит, масштаба и движения планет через 3D-сцену."],
   ["AR-модель мозга", "Виртуальный проход по нейронным связям, памяти и зонам внимания."],
-  ["Древняя Qyzylorda", "Образовательный тур по истории, культуре и географии региона."]
+  ["Древняя Кызылорда", "Образовательный тур по истории, культуре и географии региона."]
 ];
 
 export function VRScene() {
@@ -29,11 +29,11 @@ export function VRScene() {
     const group = new THREE.Group();
     scene.add(group);
 
-    const colors = [0x7dfdf2, 0xffd166, 0xff79d8, 0x8af9b6];
+    const colors = [0x0ea5e9, 0x14b8a6, 0x6366f1, 0x10b981];
     for (let index = 0; index < 16; index += 1) {
       const mesh = new THREE.Mesh(
         new THREE.BoxGeometry(0.8, 0.8, 0.04),
-        new THREE.MeshBasicMaterial({ color: colors[index % colors.length], transparent: true, opacity: 0.45, wireframe: index % 2 === 0 })
+        new THREE.MeshBasicMaterial({ color: colors[index % colors.length], transparent: true, opacity: 0.68, wireframe: index % 2 === 0 })
       );
       const angle = (index / 16) * Math.PI * 2;
       mesh.position.set(Math.cos(angle) * 2.2, Math.sin(angle * 1.5), Math.sin(angle) * 1.2);
@@ -43,7 +43,7 @@ export function VRScene() {
 
     const core = new THREE.Mesh(
       new THREE.IcosahedronGeometry(0.65, 1),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.75 })
+      new THREE.MeshBasicMaterial({ color: 0x0f172a, wireframe: true, transparent: true, opacity: 0.72 })
     );
     group.add(core);
 
@@ -75,15 +75,15 @@ export function VRScene() {
         <div ref={mountRef} className="h-[560px] w-full" />
       </section>
       <aside className="glass grid content-start gap-4 rounded-lg p-5">
-        <p className="text-sm font-black uppercase text-solar">VR/AR зал</p>
+        <p className="text-sm font-black uppercase text-teal-700">VR/AR зал</p>
         <h2 className="text-3xl font-black">{activeTour[0]}</h2>
-        <p className="text-slate-300">{activeTour[1]}</p>
+        <p className="text-slate-600">{activeTour[1]}</p>
         <div className="grid gap-3">
           {tours.map((tour) => (
             <button
               key={tour[0]}
               className={`rounded-lg border px-4 py-3 text-left font-black ${
-                tour[0] === activeTour[0] ? "border-cyanGlow bg-cyanGlow/15" : "border-white/15 bg-white/5"
+                tour[0] === activeTour[0] ? "border-sky-300 bg-sky-600/15" : "border-slate-200 bg-slate-50"
               }`}
               onClick={() => setActiveTour(tour)}
               type="button"

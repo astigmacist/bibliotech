@@ -81,7 +81,7 @@ model Book {
   summary     String
   pdfUrl      String?
   coverUrl    String?
-  level       String     @default("Beginner")
+  level       String     @default("Начальный")
   tags        String[]
   bookmarks   Bookmark[]
   createdAt   DateTime   @default(now())

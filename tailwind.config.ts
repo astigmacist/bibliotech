@@ -5,15 +5,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: "#0d1113",
-        glass: "rgba(18, 27, 29, 0.72)",
-        cyanGlow: "#7dfdf2",
-        solar: "#ffd166",
-        plasma: "#ff79d8",
-        mint: "#8af9b6"
+        void: "#f8fbff",
+        glass: "rgba(255, 255, 255, 0.82)",
+        cyanGlow: "#0ea5e9",
+        solar: "#0f766e",
+        plasma: "#7c3aed",
+        mint: "#10b981"
       },
       boxShadow: {
-        hologram: "0 0 48px rgba(125, 253, 242, 0.22)"
+        hologram: "0 18px 42px rgba(14, 165, 233, 0.18)"
       }
     }
   },

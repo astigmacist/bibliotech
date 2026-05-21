@@ -4,7 +4,7 @@ export default function VRHallPage() {
   return (
     <div className="grid gap-6">
       <section>
-        <p className="text-sm font-black uppercase text-solar">VR/AR Education Hall</p>
+        <p className="text-sm font-black uppercase text-teal-700">VR/AR-зал</p>
         <h1 className="mt-2 text-4xl font-black">Интерактивная 3D-среда и виртуальные экскурсии</h1>
       </section>
       <VRScene />

@@ -9,7 +9,7 @@ const createBookSchema = z.object({
   author: z.string().min(2),
   category: z.string().min(2),
   summary: z.string().min(10),
-  level: z.string().default("Beginner"),
+  level: z.string().default("Начальный"),
   tags: z.array(z.string()).default([]),
   pdfUrl: z.string().optional()
 });

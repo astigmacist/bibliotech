@@ -13,7 +13,7 @@ const stats = [
 const activities = [
   "Открыта книга «AI для учебы и проектов»",
   "Сохранен проект «Школьный помощник»",
-  "Регистрация на Qyzylorda AI Hackathon",
+  "Регистрация на KyzylordaHub AI Hackathon",
   "Пройден VR-тур «3D-модель солнечной системы»"
 ];
 
@@ -23,13 +23,13 @@ export default async function DashboardPage() {
   return (
     <div className="grid gap-6">
       <section className="glass rounded-lg p-6">
-        <p className="text-sm font-black uppercase text-solar">Личный кабинет</p>
+        <p className="text-sm font-black uppercase text-teal-700">Личный кабинет</p>
         <h1 className="mt-2 text-4xl font-black">Добро пожаловать{session?.user.name ? `, ${session.user.name}` : ""}</h1>
-        <p className="mt-3 max-w-2xl text-slate-300">
+        <p className="mt-3 max-w-2xl text-slate-600">
           Здесь ученик видит сохраненные книги, AI-помощника, кодинг-проекты, VR/AR занятия и последние действия.
         </p>
         {!session ? (
-          <Link href="/auth/login" className="mt-5 inline-flex rounded-lg bg-cyanGlow px-4 py-3 font-black text-void">
+          <Link href="/auth/login" className="mt-5 inline-flex rounded-lg bg-sky-600 px-4 py-3 font-black text-white">
             Войти, чтобы сохранять прогресс
           </Link>
         ) : null}
@@ -39,7 +39,7 @@ export default async function DashboardPage() {
         {stats.map(([label, value]) => (
           <MotionPanel key={label} className="glass rounded-lg p-5">
             <strong className="text-3xl">{value}</strong>
-            <p className="mt-2 text-sm text-slate-300">{label}</p>
+            <p className="mt-2 text-sm text-slate-600">{label}</p>
           </MotionPanel>
         ))}
       </section>
@@ -49,7 +49,7 @@ export default async function DashboardPage() {
           <h2 className="text-2xl font-black">Последняя активность</h2>
           <div className="mt-4 grid gap-3">
             {activities.map((activity) => (
-              <div key={activity} className="rounded-lg border border-white/10 bg-white/5 p-4 text-slate-200">
+              <div key={activity} className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-slate-700">
                 {activity}
               </div>
             ))}
@@ -57,14 +57,14 @@ export default async function DashboardPage() {
         </div>
         <div className="glass rounded-lg p-5">
           <h2 className="text-2xl font-black">Следующий шаг</h2>
-          <p className="mt-3 text-slate-300">
-            Спроси AI-помощника о маршруте, сохрани одну книгу и открой Vibe Coding Room, чтобы собрать мини-проект.
+          <p className="mt-3 text-slate-600">
+            Спроси AI-помощника о маршруте, сохрани одну книгу и открой Кодинг-зал, чтобы собрать мини-проект.
           </p>
           <div className="mt-5 grid gap-3">
-            <Link className="rounded-lg bg-cyanGlow px-4 py-3 text-center font-black text-void" href="/ai-assistant">
+            <Link className="rounded-lg bg-sky-600 px-4 py-3 text-center font-black text-white" href="/ai-assistant">
               Открыть AI-помощника
             </Link>
-            <Link className="rounded-lg border border-white/15 px-4 py-3 text-center font-black" href="/library">
+            <Link className="rounded-lg border border-slate-200 px-4 py-3 text-center font-black" href="/library">
               Перейти в библиотеку
             </Link>
           </div>

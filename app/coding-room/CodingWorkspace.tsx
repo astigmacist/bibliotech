@@ -39,12 +39,12 @@ export function CodingWorkspace() {
     <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
       <section className="glass rounded-lg p-5">
         <input
-          className="mb-4 w-full rounded-lg border border-white/15 bg-black/30 px-4 py-3 text-xl font-black"
+          className="mb-4 w-full rounded-lg border border-slate-200 bg-white/80 px-4 py-3 text-xl font-black"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
         />
         <textarea
-          className="min-h-[520px] w-full rounded-lg border border-cyanGlow/20 bg-black/50 p-4 font-mono text-sm leading-6 text-cyan-50"
+          className="min-h-[520px] w-full rounded-lg border border-sky-200 bg-slate-950 p-4 font-mono text-sm leading-6 text-sky-50"
           value={code}
           onChange={(event) => setCode(event.target.value)}
           spellCheck={false}
@@ -52,17 +52,17 @@ export function CodingWorkspace() {
       </section>
       <aside className="glass grid content-start gap-4 rounded-lg p-5">
         <h2 className="text-2xl font-black">AI-помощник по коду</h2>
-        <p className="rounded-lg border border-white/10 bg-white/5 p-4 text-slate-300">{aiNotes}</p>
-        <button className="rounded-lg border border-cyanGlow/40 px-4 py-3 font-black text-cyanGlow" onClick={askAI}>
+        <p className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-slate-600">{aiNotes}</p>
+        <button className="rounded-lg border border-sky-300/40 px-4 py-3 font-black text-sky-700" onClick={askAI}>
           Попросить архитектуру
         </button>
-        <button className="rounded-lg bg-cyanGlow px-4 py-3 font-black text-void" onClick={saveProject}>
+        <button className="rounded-lg bg-sky-600 px-4 py-3 font-black text-white" onClick={saveProject}>
           Сохранить проект
         </button>
-        {saved ? <p className="text-sm text-mint">Проект отправлен в API или готов к сохранению после входа.</p> : null}
-        <div className="rounded-lg border border-white/10 bg-black/20 p-4">
+        {saved ? <p className="text-sm text-emerald-600">Проект отправлен в API или готов к сохранению после входа.</p> : null}
+        <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-4">
           <h3 className="font-black">Интерактивный интерфейс</h3>
-          <p className="mt-2 text-sm text-slate-300">Эта зона готова к подключению Monaco/CodeMirror и sandbox-запуска кода.</p>
+          <p className="mt-2 text-sm text-slate-600">Эта зона готова к подключению Monaco/CodeMirror и sandbox-запуска кода.</p>
         </div>
       </aside>
     </div>
